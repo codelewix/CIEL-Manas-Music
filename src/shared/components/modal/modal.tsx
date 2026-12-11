@@ -17,7 +17,7 @@ import { Icon } from '/@/shared/components/icon/icon';
 import { ScrollArea } from '/@/shared/components/scroll-area/scroll-area';
 import { Stack } from '/@/shared/components/stack/stack';
 
-// Above the full-screen player (260), below portaled popovers (300).
+// Above the full-screen overlays, below portaled popovers (300).
 const modalZIndex = 280;
 
 export const openModal = openModalMantine;

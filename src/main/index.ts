@@ -23,6 +23,7 @@ import {
 import electronLocalShortcut from 'electron-localshortcut';
 import { AppImageUpdater, autoUpdater, MacUpdater, NsisUpdater } from 'electron-updater';
 import { access, constants } from 'fs';
+import { pathToFileURL } from 'node:url';
 import path, { join } from 'path';
 import semver from 'semver';
 
@@ -31,6 +32,7 @@ import { disableMediaKeys, enableMediaKeys } from './features/core/player/media-
 import { shutdownServer } from './features/core/remote';
 import { store } from './features/core/settings';
 import { canHandleVisualizerDisplayMedia } from './features/core/visualizer';
+import { registerPlaylistBridge } from './features/playlist-bridge';
 import log, { autoUpdaterLogInterface } from './logger';
 import MenuBuilder, { MenuPlaybackState } from './menu';
 import './features';
@@ -425,6 +427,12 @@ const cielUserDataPath = isDevelopment
     ? path.join(appDataPath, 'CIEL-Manas-Music-dev')
     : path.join(appDataPath, 'CIEL-Manas-Music');
 app.setPath('userData', cielUserDataPath);
+
+registerPlaylistBridge(
+    () => mainWindow,
+    (is.dev && process.env['ELECTRON_RENDERER_URL']) ||
+        pathToFileURL(join(__dirname, '../renderer/index.html')).href,
+);
 
 const RESOURCES_PATH = app.isPackaged
     ? path.join(path.dirname(app.getAppPath()), 'assets')

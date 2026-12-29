@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsFetchingItemListCount } from '/@/renderer/components/item-list/helpers/use-is-fetching-item-list';
 import { PageHeader } from '/@/renderer/components/page-header/page-header';
 import { useListContext } from '/@/renderer/context/list-context';
+import { PlaylistBridgeButton } from '/@/renderer/features/playlist-bridge/playlist-bridge-modal';
 import { PlaylistListHeaderFilters } from '/@/renderer/features/playlists/components/playlist-list-header-filters';
 import { usePlaylistListFilters } from '/@/renderer/features/playlists/hooks/use-playlist-list-filters';
 import { FilterBar } from '/@/renderer/features/shared/components/filter-bar';
@@ -31,6 +32,7 @@ export const PlaylistListHeader = ({ title }: PlaylistListHeaderProps) => {
                 </LibraryHeaderBar>
                 <Group>
                     <ListSearchInput />
+                    <PlaylistBridgeButton />
                 </Group>
             </PageHeader>
             <FilterBar>

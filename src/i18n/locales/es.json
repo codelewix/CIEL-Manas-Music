@@ -1008,6 +1008,56 @@
             },
             "title": "Comandos"
         },
+        "playlistBridge": {
+            "title": "Importar playlist",
+            "url": "Enlace de la playlist de Spotify",
+            "connect": "Conectar Spotify",
+            "disconnect": "Desconectar",
+            "preview": "Cargar vista previa",
+            "continue": "Continuar con la comparación",
+            "browser": "Completa la autorización en tu navegador y vuelve a CIEL.",
+            "reading": "Leyendo la playlist de Spotify…",
+            "progress": "Comparando {{completed}} de {{total}} pistas con Navidrome…",
+            "empty": "Esta playlist está vacía.",
+            "unavailable": "Elemento no disponible o no compatible",
+            "review": "Revisa las coincidencias sugeridas. Tus elecciones se mantienen mientras esta ventana esté abierta.",
+            "choose": "Elegir una coincidencia para la pista {{position}}",
+            "pending": "Dejar pendiente",
+            "previous": "Página anterior",
+            "next": "Página siguiente",
+            "owner": "Propietario: {{name}}",
+            "ownedOnly": "Puedes ver esta playlist. Para compararla con Navidrome, usa una playlist de tu propiedad.",
+            "spotifySource": "Ver en Spotify",
+            "retryAfter_one": "Reintenta en {{count}} segundo.",
+            "retryAfter_other": "Reintenta en {{count}} segundos.",
+            "status": {
+                "checking": "Comprobando la conexión con Spotify…",
+                "connected": "Spotify conectado",
+                "disconnected": "Spotify desconectado",
+                "unconfigured": "Spotify requiere configuración. Define CIEL_SPOTIFY_CLIENT_ID y reinicia CIEL."
+            },
+            "match": {
+                "exact": "Coincidencia exacta",
+                "probable": "Coincidencia probable",
+                "doubtful": "Requiere revisión",
+                "absent": "Sin coincidencia"
+            },
+            "errors": {
+                "accessDenied": "Spotify denegó el acceso. Revisa la cuenta, los permisos de la app y el acceso a la playlist.",
+                "busy": "Hay otra operación de Spotify en curso. Inténtalo en unos segundos.",
+                "callbackUnavailable": "CIEL no pudo abrir el puerto local 43821 para recibir la respuesta de Spotify.",
+                "cancelled": "Se canceló la operación con Spotify.",
+                "configuration": "Verifica el Client ID y la URL de retorno registrada en Spotify.",
+                "connection": "No se pudo conectar con Spotify. Inténtalo de nuevo.",
+                "invalidLink": "Pega un enlace de playlist que empiece por https://open.spotify.com/playlist/.",
+                "invalidResponse": "Spotify devolvió datos de sesión o de playlist que CIEL no pudo leer.",
+                "notFound": "Spotify no encontró la playlist o tu cuenta no tiene acceso.",
+                "notSignedIn": "Tu sesión de Spotify venció. Vuelve a conectar.",
+                "rateLimited": "Spotify está limitando temporalmente las solicitudes.",
+                "timeout": "Se agotó el tiempo de espera de Spotify. Inténtalo de nuevo.",
+                "library": "No se pudieron comparar las pistas con Navidrome. Comprueba la conexión e inténtalo de nuevo."
+            }
+        },
         "playlistList": {
             "title": "$t(entity.playlist, {\"count\": 2})"
         },

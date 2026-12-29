@@ -699,6 +699,56 @@
         "playlist": {
             "reorder": "Reordering only enabled when sorting by ID"
         },
+        "playlistBridge": {
+            "title": "Import playlist",
+            "url": "Spotify playlist URL",
+            "connect": "Connect Spotify",
+            "disconnect": "Disconnect",
+            "preview": "Load preview",
+            "continue": "Continue to matching",
+            "browser": "Complete authorization in your browser and return to CIEL.",
+            "reading": "Reading the playlist from Spotify…",
+            "progress": "Comparing {{completed}} of {{total}} tracks with Navidrome…",
+            "empty": "This playlist is empty.",
+            "unavailable": "Item unavailable or unsupported",
+            "review": "Review the suggested matches. Your choices are kept while this window is open.",
+            "choose": "Choose a library match for track {{position}}",
+            "pending": "Leave pending",
+            "previous": "Previous page",
+            "next": "Next page",
+            "owner": "Owner: {{name}}",
+            "ownedOnly": "You can preview this playlist. To compare it with Navidrome, use a playlist you own.",
+            "spotifySource": "View on Spotify",
+            "retryAfter_one": "Try again in {{count}} second.",
+            "retryAfter_other": "Try again in {{count}} seconds.",
+            "status": {
+                "checking": "Checking Spotify connection…",
+                "connected": "Spotify connected",
+                "disconnected": "Spotify disconnected",
+                "unconfigured": "Spotify is not configured. Set CIEL_SPOTIFY_CLIENT_ID and restart CIEL."
+            },
+            "match": {
+                "exact": "Exact match",
+                "probable": "Likely match",
+                "doubtful": "Needs review",
+                "absent": "No match"
+            },
+            "errors": {
+                "accessDenied": "Spotify denied access. Check the account, app permissions and playlist access.",
+                "busy": "Another Spotify operation is still running. Try again shortly.",
+                "callbackUnavailable": "CIEL could not open the Spotify callback on local port 43821.",
+                "cancelled": "The Spotify operation was cancelled.",
+                "configuration": "Check the Client ID and the registered Spotify callback URL.",
+                "connection": "Could not connect to Spotify. Try again.",
+                "invalidLink": "Paste a Spotify playlist URL starting with https://open.spotify.com/playlist/.",
+                "invalidResponse": "Spotify returned playlist or session data that CIEL could not read.",
+                "notFound": "Spotify could not find this playlist or it is inaccessible to this account.",
+                "notSignedIn": "Your Spotify session has expired. Connect again.",
+                "rateLimited": "Spotify is temporarily limiting requests.",
+                "timeout": "The Spotify request timed out. Try again.",
+                "library": "Could not compare the tracks with Navidrome. Check the connection and try again."
+            }
+        },
         "playlistList": {
             "title": "$t(entity.playlist, {\"count\": 2})"
         },

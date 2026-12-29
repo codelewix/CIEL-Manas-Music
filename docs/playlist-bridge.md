@@ -50,3 +50,24 @@ git diff --check
 ```
 
 Siguiente fase: prueba de acceso con una app Spotify autorizada y una playlist propia, incluyendo paginación. Conectar solo lectura y revisión visual, luego verificar creación y lectura del resultado en un destino de pruebas de Navidrome. Añadir la persistencia y reconciliación antes de habilitar escrituras parciales. La importación de archivos autorizados y la integración opcional con spotDL vienen después de esas pruebas. M3U, CSV y otras plataformas quedan como posibles entradas futuras del mismo comparador.
+
+## Fase 2 | Conexión y vista previa en Electron
+
+1. En el [Spotify Developer Dashboard](https://developer.spotify.com/dashboard), crea una app para Web API o usa una que ya controles. Registra exactamente `http://127.0.0.1:43821/spotify/callback` como Redirect URI. Si la cuenta que usarás es distinta de la propietaria de la app Personal, añádela en User Management. Spotify exige Premium a la cuenta propietaria de una app Personal. [Niveles de acceso](https://developer.spotify.com/personal/documentation/web-api/concepts/access-tiers) · [Redirect URIs](https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri)
+2. Arranca CIEL con el **Client ID** de la app en el entorno de Electron. El ID es público. No se requiere un Client Secret.
+
+    ```sh
+    CIEL_SPOTIFY_CLIENT_ID='<Client ID del Dashboard>' pnpm run dev
+    ```
+
+    Para la versión empaquetada, pasa la misma variable al iniciar su ejecutable desde la terminal. Si el puerto local 43821 está ocupado, libera el puerto antes de intentar la conexión. CIEL escucha en loopback durante un máximo de tres minutos.
+
+3. Con un servidor Navidrome seleccionado, abre **Playlists → Ver listas → Importar playlist** en Electron. Pulsa **Conectar Spotify**, autoriza en el navegador y vuelve a CIEL. Usa una playlist propia para probar el flujo completo. Pulsa **Cargar vista previa** y **Continuar con la comparación**. Para comprobar la paginación, usa una lista de más de 50 entradas e incluye una repetición.
+4. Comprueba que el orden coincida con Spotify, revisa una coincidencia dudosa y usa **Cancelar** para cerrar. **Desconectar** borra la sesión almacenada por CIEL. Si el sistema carece de un almacén seguro, la sesión solo dura mientras CIEL está abierto. [Almacenamiento seguro de Electron](https://www.electronjs.org/docs/latest/api/safe-storage)
+
+La conexión usa PKCE, state aleatorio, callback HTTP en loopback, renovación de tokens y los permisos `playlist-read-private` y `playlist-read-collaborative`. Cada página proviene del endpoint oficial de elementos. CIEL permite previsualizar playlists accesibles y comprueba el propietario antes de enviar búsquedas a Navidrome. Los resultados de la comparación, incluidas las correcciones, viven en la ventana de revisión. La escritura definitiva, la cola persistente y los proveedores de audio siguen pendientes. [Elementos de playlist](https://developer.spotify.com/personal/documentation/web-api/reference/get-playlists-items) · [Política de Spotify](https://developer.spotify.com/policy)
+
+```sh
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test src/{main/features,shared}/playlist-bridge/*.test.mjs
+pnpm run build:electron
+```

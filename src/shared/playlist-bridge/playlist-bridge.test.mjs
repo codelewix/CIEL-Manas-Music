@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { buildImportPlan } from './import-plan.ts';
-import { matchLibraryTrack } from './library-matcher.ts';
+import { matchLibraryTrack, matchPlaylistTracks } from './library-matcher.ts';
 import { parseSpotifyPlaylistId } from './spotify-playlist-url.ts';
 
 const playlistId = '3cEYpjA9oz9GiPac4AsH4n';
@@ -106,4 +106,43 @@ test('can plan an empty or fully pending import', () => {
         skippedPositions: [],
         songIds: [],
     });
+});
+
+test('compares each occurrence in source order while sharing searches for repeats', async () => {
+    const searched = [];
+    const progress = [];
+    const result = await matchPlaylistTracks(
+        [track, { ...track, title: 'Other' }, null, track],
+        async (title) => {
+            searched.push(title);
+            return title === track.title ? [candidate] : [];
+        },
+        new AbortController().signal,
+        (count) => progress.push(count),
+    );
+    assert.deepEqual(searched, [track.title, 'Other']);
+    assert.deepEqual(progress, [1, 2, 3, 4]);
+    assert.deepEqual(
+        result.map((row) => row?.confidence ?? null),
+        ['exact', 'absent', null, 'exact'],
+    );
+    assert.equal(result[0].candidates[0].songId, result[3].candidates[0].songId);
+});
+
+test('aborts matching without reporting completed work', async () => {
+    const controller = new AbortController();
+    let completed = 0;
+    await assert.rejects(
+        matchPlaylistTracks(
+            [track, track],
+            async () => {
+                controller.abort();
+                return [candidate];
+            },
+            controller.signal,
+            () => completed++,
+        ),
+        { name: 'AbortError' },
+    );
+    assert.equal(completed, 0);
 });

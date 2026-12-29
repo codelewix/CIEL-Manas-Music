@@ -10,6 +10,7 @@ import { localSettings } from './local-settings';
 import { lyrics } from './lyrics';
 import { mpris } from './mpris';
 import { mpvPlayer, mpvPlayerListener } from './mpv-player';
+import { playlistBridge } from './playlist-bridge';
 import { remote } from './remote';
 import { utils } from './utils';
 import { visualizer } from './visualizer';
@@ -29,6 +30,7 @@ const api = {
     mpris,
     mpvPlayer,
     mpvPlayerListener,
+    playlistBridge,
     remote,
     utils,
     visualizer,

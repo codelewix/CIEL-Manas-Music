@@ -101,3 +101,54 @@ export const matchLibraryTrack = (
         confidence: best.confidence === ranked[1]?.confidence ? 'doubtful' : best.confidence,
     };
 };
+
+interface PlaylistTrackMatch extends LibraryMatch {
+    songs: LibraryCandidate[];
+}
+
+export const matchPlaylistTracks = async (
+    items: readonly (ImportTrackMetadata | null)[],
+    searchLibrary: (title: string, signal: AbortSignal) => Promise<LibraryCandidate[]>,
+    signal: AbortSignal,
+    onProgress: (completed: number) => void,
+): Promise<(null | PlaylistTrackMatch)[]> => {
+    const results: (null | PlaylistTrackMatch)[] = Array.from({ length: items.length }, () => null);
+    const searches = new Map<string, Promise<LibraryCandidate[]>>();
+    const batch = new AbortController();
+    const searchSignal = AbortSignal.any([batch.signal, signal]);
+    let next = 0;
+    let completed = 0;
+    const worker = async () => {
+        while (next < items.length) {
+            searchSignal.throwIfAborted();
+            const position = next++;
+            const item = items[position];
+            if (item) {
+                const title = item.title;
+                let search = searches.get(title);
+                if (!search) {
+                    search = searchLibrary(title, searchSignal);
+                    searches.set(title, search);
+                }
+                const songs = await search;
+                searchSignal.throwIfAborted();
+                const match = matchLibraryTrack(item, songs);
+                const reviewedIds = new Set(match.candidates.map(({ songId }) => songId));
+                results[position] = {
+                    ...match,
+                    songs: songs.filter(({ songId }) => reviewedIds.has(songId)),
+                };
+            }
+            searchSignal.throwIfAborted();
+            onProgress(++completed);
+        }
+    };
+
+    try {
+        signal.throwIfAborted();
+        await Promise.all(Array.from({ length: Math.min(items.length, 4) }, worker));
+        return results;
+    } finally {
+        batch.abort();
+    }
+};
